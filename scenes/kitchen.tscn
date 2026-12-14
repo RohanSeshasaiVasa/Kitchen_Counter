@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://uqkv3udrjeae"]
+
+[ext_resource type="Script" uid="uid://6ojcq5f81qp1" path="res://scripts/kitchen.gd" id="1_2b6py"]
+[ext_resource type="PackedScene" uid="uid://d4nrnseokk06j" path="res://scenes/player.tscn" id="1_7ilqw"]
+[ext_resource type="PackedScene" uid="uid://bsearrnc3hidh" path="res://scenes/obstacle.tscn" id="1_mrp8g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ilqw"]
+size = Vector2(3200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrp8g"]
+size = Vector2(3200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2b6py"]
+size = Vector2(20, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bems3"]
+size = Vector2(20, 900)
+
+[node name="Kitchen" type="Node2D" unique_id=143094898]
+script = ExtResource("1_2b6py")
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1132795147]
+offset_right = 3200.0
+offset_bottom = 900.0
+mouse_filter = 2
+color = Color(0.9098039, 0.8627451, 0.78431374, 1)
+
+[node name="Edges" type="StaticBody2D" parent="." unique_id=1029930241]
+
+[node name="Top" type="CollisionShape2D" parent="Edges" unique_id=2006199884]
+position = Vector2(1600, -10)
+shape = SubResource("RectangleShape2D_7ilqw")
+
+[node name="Bottom" type="CollisionShape2D" parent="Edges" unique_id=1924884041]
+position = Vector2(1600, 910)
+shape = SubResource("RectangleShape2D_mrp8g")
+
+[node name="Left" type="CollisionShape2D" parent="Edges" unique_id=1627792688]
+position = Vector2(-10, 450)
+shape = SubResource("RectangleShape2D_2b6py")
+
+[node name="Right" type="CollisionShape2D" parent="Edges" unique_id=514733766]
+position = Vector2(3210, 450)
+shape = SubResource("RectangleShape2D_bems3")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=207563298]
+
+[node name="Toaster1" parent="Obstacles" unique_id=140729448 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.61960787, 0.61960787, 0.61960787, 1)
+position = Vector2(600, 64)
+
+[node name="Toaster2" parent="Obstacles" unique_id=1039302315 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.61960787, 0.61960787, 0.61960787, 1)
+position = Vector2(600, 192)
+
+[node name="Toaster3" parent="Obstacles" unique_id=1560990153 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.61960787, 0.61960787, 0.61960787, 1)
+position = Vector2(600, 320)
+
+[node name="Toaster4" parent="Obstacles" unique_id=901576884 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.61960787, 0.61960787, 0.61960787, 1)
+position = Vector2(600, 448)
+
+[node name="Board1" parent="Obstacles" unique_id=808460910 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.7764706, 0.5254902, 0.25882354, 1)
+position = Vector2(1200, 452)
+
+[node name="Board2" parent="Obstacles" unique_id=1423588822 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.7764706, 0.5254902, 0.25882354, 1)
+position = Vector2(1200, 580)
+
+[node name="Board3" parent="Obstacles" unique_id=810343046 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.7764706, 0.5254902, 0.25882354, 1)
+position = Vector2(1200, 708)
+
+[node name="Board4" parent="Obstacles" unique_id=1476265689 instance=ExtResource("1_mrp8g")]
+modulate = Color(0.7764706, 0.5254902, 0.25882354, 1)
+position = Vector2(1200, 836)
+
+[node name="Cup1" parent="Obstacles" unique_id=2142478894 instance=ExtResource("1_mrp8g")]
+position = Vector2(1800, 64)
+
+[node name="Cup2" parent="Obstacles" unique_id=1162210891 instance=ExtResource("1_mrp8g")]
+position = Vector2(1800, 192)
+
+[node name="Cup3" parent="Obstacles" unique_id=870002416 instance=ExtResource("1_mrp8g")]
+position = Vector2(1800, 320)
+
+[node name="Cup4" parent="Obstacles" unique_id=1455505613 instance=ExtResource("1_mrp8g")]
+position = Vector2(1800, 448)
+
+[node name="Bowl1" parent="Obstacles" unique_id=610267731 instance=ExtResource("1_mrp8g")]
+modulate = Color(1, 0.3882353, 0.2784314, 1)
+position = Vector2(2400, 452)
+
+[node name="Bowl2" parent="Obstacles" unique_id=51069935 instance=ExtResource("1_mrp8g")]
+modulate = Color(1, 0.3882353, 0.2784314, 1)
+position = Vector2(2400, 580)
+
+[node name="Bowl3" parent="Obstacles" unique_id=1728260068 instance=ExtResource("1_mrp8g")]
+modulate = Color(1, 0.3882353, 0.2784314, 1)
+position = Vector2(2400, 708)
+
+[node name="Bowl4" parent="Obstacles" unique_id=342305209 instance=ExtResource("1_mrp8g")]
+modulate = Color(1, 0.3882353, 0.2784314, 1)
+position = Vector2(2400, 836)
+
+[node name="Player" parent="." unique_id=1377390093 instance=ExtResource("1_7ilqw")]
+position = Vector2(120, 450)
