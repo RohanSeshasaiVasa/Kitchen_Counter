@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bn1ocgdusdga3"]
+
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="1_qqnsk"]
+[ext_resource type="Script" uid="uid://dl6mspq7nny1d" path="res://scripts/hazard.gd" id="2_ymurr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_25dq1"]
+size = Vector2(200, 150)
+
+[sub_resource type="Animation" id="Animation_ymurr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pad:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Warning:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_25dq1"]
+resource_name = "wipe"
+length = 11.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pad:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 5.5, 9.5, 11),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -200), Vector2(0, -200), Vector2(0, 1100), Vector2(0, 1100), Vector2(0, -200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Warning:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 5.5, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ttaad"]
+_data = {
+&"RESET": SubResource("Animation_ymurr"),
+&"wipe": SubResource("Animation_25dq1")
+}
+
+[node name="Sponge" type="Node2D" unique_id=2138814752]
+z_index = 1
+
+[node name="Warning" type="Sprite2D" parent="." unique_id=1550861237]
+visible = false
+modulate = Color(0, 0, 0, 0.15686275)
+position = Vector2(0, 450)
+scale = Vector2(1.6, 7)
+texture = ExtResource("1_qqnsk")
+
+[node name="Pad" type="Area2D" parent="." unique_id=1620098958]
+position = Vector2(0, -200)
+collision_mask = 3
+script = ExtResource("2_ymurr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pad" unique_id=825472155]
+modulate = Color(1, 0.92156863, 0.23137255, 1)
+scale = Vector2(1.6, 1.2)
+texture = ExtResource("1_qqnsk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pad" unique_id=1032897879]
+shape = SubResource("RectangleShape2D_25dq1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1054490937]
+libraries/ = SubResource("AnimationLibrary_ttaad")
+autoplay = &"wipe"

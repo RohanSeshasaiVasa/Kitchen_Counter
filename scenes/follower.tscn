@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b5anr7o3i0n24"]
+
+[ext_resource type="Script" uid="uid://c04566fhn46ge" path="res://scripts/follower.gd" id="1_3sxqj"]
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="2_m7jt8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m7jt8"]
+radius = 9.0
+
+[node name="Follower" type="CharacterBody2D" unique_id=488330906]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_3sxqj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=924243136]
+modulate = Color(0.30588236, 0.20392157, 0.18039216, 1)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_m7jt8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=914483739]
+shape = SubResource("CircleShape2D_m7jt8")
+
+[node name="Crumb" type="Sprite2D" parent="." unique_id=1714356419]
+visible = false
+modulate = Color(1, 0.972549, 0.88235295, 1)
+position = Vector2(12, 0)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_m7jt8")

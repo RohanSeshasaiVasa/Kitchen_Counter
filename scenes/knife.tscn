@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://d1o6lmmr8vf26"]
+
+[ext_resource type="Script" uid="uid://dl6mspq7nny1d" path="res://scripts/hazard.gd" id="1_ufhdc"]
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="2_syuqf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amocf"]
+size = Vector2(40, 400)
+
+[sub_resource type="Animation" id="Animation_syuqf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blade:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -250)]
+}
+
+[sub_resource type="Animation" id="Animation_amocf"]
+resource_name = "slide"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blade:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 2, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -250), Vector2(0, -250), Vector2(0, 250), Vector2(0, 250), Vector2(0, -250)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rhlpq"]
+_data = {
+&"RESET": SubResource("Animation_syuqf"),
+&"slide": SubResource("Animation_amocf")
+}
+
+[node name="Knife" type="Node2D" unique_id=650038574]
+
+[node name="Blade" type="Area2D" parent="." unique_id=976853655]
+position = Vector2(0, -250)
+collision_mask = 3
+script = ExtResource("1_ufhdc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Blade" unique_id=226359735]
+modulate = Color(0.8117647, 0.84705883, 0.8627451, 1)
+scale = Vector2(0.35, 3.2)
+texture = ExtResource("2_syuqf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blade" unique_id=823356609]
+shape = SubResource("RectangleShape2D_amocf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2121162166]
+libraries/ = SubResource("AnimationLibrary_rhlpq")
+autoplay = &"slide"

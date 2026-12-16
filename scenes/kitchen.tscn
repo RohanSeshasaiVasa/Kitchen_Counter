@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://6ojcq5f81qp1" path="res://scripts/kitchen.gd" id="1_2b6py"]
 [ext_resource type="PackedScene" uid="uid://d4nrnseokk06j" path="res://scenes/player.tscn" id="1_7ilqw"]
 [ext_resource type="PackedScene" uid="uid://bsearrnc3hidh" path="res://scenes/obstacle.tscn" id="1_mrp8g"]
+[ext_resource type="PackedScene" uid="uid://cc7c13837gia0" path="res://scenes/puddle.tscn" id="3_58u3k"]
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="3_bems3"]
+[ext_resource type="PackedScene" uid="uid://bc7m5us4pivav" path="res://scenes/grain.tscn" id="3_k1jr4"]
+[ext_resource type="Script" uid="uid://coyu3pilinie2" path="res://scripts/sugar_jar.gd" id="3_v3ycp"]
+[ext_resource type="PackedScene" uid="uid://d1o6lmmr8vf26" path="res://scenes/knife.tscn" id="4_ibrlr"]
+[ext_resource type="Script" uid="uid://d2o187bt6ahe6" path="res://scripts/colony_hole.gd" id="5_g3o0j"]
+[ext_resource type="PackedScene" uid="uid://cp2pyp6o6tb6m" path="res://scenes/finger.tscn" id="5_mwmjw"]
+[ext_resource type="PackedScene" uid="uid://bn1ocgdusdga3" path="res://scenes/sponge.tscn" id="8_umms5"]
+[ext_resource type="PackedScene" uid="uid://b5anr7o3i0n24" path="res://scenes/follower.tscn" id="9_cwf2y"]
+[ext_resource type="Script" uid="uid://phimcrucvcbo" path="res://scripts/scent_trail.gd" id="11_vpxcu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ilqw"]
 size = Vector2(3200, 20)
@@ -16,6 +26,12 @@ size = Vector2(20, 900)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bems3"]
 size = Vector2(20, 900)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_v3ycp"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g3o0j"]
+radius = 16.0
+
 [node name="Kitchen" type="Node2D" unique_id=143094898]
 script = ExtResource("1_2b6py")
 
@@ -24,6 +40,69 @@ offset_right = 3200.0
 offset_bottom = 900.0
 mouse_filter = 2
 color = Color(0.9098039, 0.8627451, 0.78431374, 1)
+
+[node name="ScentTrail" type="Line2D" parent="." unique_id=249019760 node_paths=PackedStringArray("player")]
+width = 6.0
+default_color = Color(0.5529412, 0.43137255, 0.3882353, 0.3529412)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("11_vpxcu")
+player = NodePath("../Player")
+
+[node name="SugarGrains" type="Node2D" parent="." unique_id=1942893132]
+
+[node name="Grain1" parent="SugarGrains" unique_id=1939624146 instance=ExtResource("3_k1jr4")]
+position = Vector2(250, 470)
+
+[node name="Grain2" parent="SugarGrains" unique_id=610442890 instance=ExtResource("3_k1jr4")]
+position = Vector2(420, 560)
+
+[node name="Grain3" parent="SugarGrains" unique_id=1792465632 instance=ExtResource("3_k1jr4")]
+position = Vector2(600, 585)
+
+[node name="Grain4" parent="SugarGrains" unique_id=196427440 instance=ExtResource("3_k1jr4")]
+position = Vector2(780, 500)
+
+[node name="Grain5" parent="SugarGrains" unique_id=2137369519 instance=ExtResource("3_k1jr4")]
+position = Vector2(900, 400)
+
+[node name="Grain6" parent="SugarGrains" unique_id=1283985403 instance=ExtResource("3_k1jr4")]
+position = Vector2(1020, 300)
+
+[node name="Grain7" parent="SugarGrains" unique_id=915532184 instance=ExtResource("3_k1jr4")]
+position = Vector2(1200, 250)
+
+[node name="Grain8" parent="SugarGrains" unique_id=267659500 instance=ExtResource("3_k1jr4")]
+position = Vector2(1380, 330)
+
+[node name="Grain9" parent="SugarGrains" unique_id=1097665808 instance=ExtResource("3_k1jr4")]
+position = Vector2(1500, 360)
+
+[node name="Grain10" parent="SugarGrains" unique_id=657393220 instance=ExtResource("3_k1jr4")]
+position = Vector2(1640, 480)
+
+[node name="Grain11" parent="SugarGrains" unique_id=2034179708 instance=ExtResource("3_k1jr4")]
+position = Vector2(1800, 620)
+
+[node name="Grain12" parent="SugarGrains" unique_id=1071364409 instance=ExtResource("3_k1jr4")]
+position = Vector2(1960, 560)
+
+[node name="Grain13" parent="SugarGrains" unique_id=1308632788 instance=ExtResource("3_k1jr4")]
+position = Vector2(2200, 400)
+
+[node name="Grain14" parent="SugarGrains" unique_id=808366321 instance=ExtResource("3_k1jr4")]
+position = Vector2(2300, 320)
+
+[node name="Grain15" parent="SugarGrains" unique_id=530504569 instance=ExtResource("3_k1jr4")]
+position = Vector2(2530, 330)
+
+[node name="Grain16" parent="SugarGrains" unique_id=541740017 instance=ExtResource("3_k1jr4")]
+position = Vector2(2800, 450)
+
+[node name="Grain17" parent="SugarGrains" unique_id=1493138808 instance=ExtResource("3_k1jr4")]
+position = Vector2(2920, 450)
 
 [node name="Edges" type="StaticBody2D" parent="." unique_id=1029930241]
 
@@ -104,6 +183,84 @@ position = Vector2(2400, 708)
 [node name="Bowl4" parent="Obstacles" unique_id=342305209 instance=ExtResource("1_mrp8g")]
 modulate = Color(1, 0.3882353, 0.2784314, 1)
 position = Vector2(2400, 836)
+
+[node name="Hurdles" type="Node2D" parent="." unique_id=278806735]
+
+[node name="Puddle1" parent="Hurdles" unique_id=2062156956 instance=ExtResource("3_58u3k")]
+position = Vector2(600, 700)
+
+[node name="Puddle2" parent="Hurdles" unique_id=1948622621 instance=ExtResource("3_58u3k")]
+position = Vector2(1500, 450)
+
+[node name="Puddle3" parent="Hurdles" unique_id=1977210110 instance=ExtResource("3_58u3k")]
+position = Vector2(2400, 200)
+
+[node name="Knife1" parent="Hurdles" unique_id=650038574 instance=ExtResource("4_ibrlr")]
+position = Vector2(2100, 450)
+
+[node name="Knife2" parent="Hurdles" unique_id=1806347630 instance=ExtResource("4_ibrlr")]
+position = Vector2(2700, 450)
+
+[node name="Finger1" parent="Hurdles" unique_id=1107871207 instance=ExtResource("5_mwmjw")]
+position = Vector2(2400, 78)
+
+[node name="Finger2" parent="Hurdles" unique_id=1431643889 instance=ExtResource("5_mwmjw")]
+position = Vector2(2400, 316)
+
+[node name="Sponge1" parent="Hurdles" unique_id=2138814752 instance=ExtResource("8_umms5")]
+position = Vector2(900, 0)
+
+[node name="SugarJar" type="Area2D" parent="." unique_id=532256151]
+position = Vector2(3050, 450)
+collision_mask = 3
+script = ExtResource("3_v3ycp")
+
+[node name="Sprite2D" type="Sprite2D" parent="SugarJar" unique_id=2049833224]
+modulate = Color(1, 0.8352941, 0.30980393, 1)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_bems3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SugarJar" unique_id=1141196678]
+shape = SubResource("CircleShape2D_v3ycp")
+
+[node name="ColonyHole" type="Area2D" parent="." unique_id=1096821214]
+position = Vector2(120, 330)
+collision_mask = 3
+script = ExtResource("5_g3o0j")
+
+[node name="Sprite2D" type="Sprite2D" parent="ColonyHole" unique_id=91475933]
+modulate = Color(0.24313726, 0.15294118, 0.13725491, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_bems3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColonyHole" unique_id=1031873913]
+shape = SubResource("CircleShape2D_g3o0j")
+
+[node name="Followers" type="Node2D" parent="." unique_id=243584852]
+
+[node name="Follower1" parent="Followers" unique_id=488330906 node_paths=PackedStringArray("leader") instance=ExtResource("9_cwf2y")]
+position = Vector2(120, 480)
+leader = NodePath("../../Player")
+
+[node name="Follower2" parent="Followers" unique_id=38278603 node_paths=PackedStringArray("leader") instance=ExtResource("9_cwf2y")]
+position = Vector2(120, 510)
+leader = NodePath("../../Player")
+place_in_line = 2
+
+[node name="Follower3" parent="Followers" unique_id=9700750 node_paths=PackedStringArray("leader") instance=ExtResource("9_cwf2y")]
+position = Vector2(120, 540)
+leader = NodePath("../../Player")
+place_in_line = 3
+
+[node name="Follower4" parent="Followers" unique_id=1280629807 node_paths=PackedStringArray("leader") instance=ExtResource("9_cwf2y")]
+position = Vector2(120, 570)
+leader = NodePath("../../Player")
+place_in_line = 4
+
+[node name="Follower5" parent="Followers" unique_id=55381352 node_paths=PackedStringArray("leader") instance=ExtResource("9_cwf2y")]
+position = Vector2(120, 600)
+leader = NodePath("../../Player")
+place_in_line = 5
 
 [node name="Player" parent="." unique_id=1377390093 instance=ExtResource("1_7ilqw")]
 position = Vector2(120, 450)

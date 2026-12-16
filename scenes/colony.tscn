@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cfi6br1xi0co6"]
+
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="1_bsfo4"]
+[ext_resource type="Script" uid="uid://5gmcbyi4bc0q" path="res://scripts/queen.gd" id="1_g78g6"]
+[ext_resource type="PackedScene" uid="uid://d4nrnseokk06j" path="res://scenes/player.tscn" id="2_g78g6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4dfgn"]
+size = Vector2(1200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blfmr"]
+size = Vector2(1200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bsfo4"]
+size = Vector2(20, 740)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g78g6"]
+size = Vector2(20, 740)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4dfgn"]
+radius = 40.0
+
+[node name="Colony" type="Node2D" unique_id=1075033621]
+
+[node name="Floor" type="ColorRect" parent="." unique_id=299649862]
+offset_right = 1200.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.6313726, 0.53333336, 0.49803922, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1294198043]
+
+[node name="Top" type="CollisionShape2D" parent="StaticBody2D" unique_id=1788596501]
+position = Vector2(600, -10)
+shape = SubResource("RectangleShape2D_4dfgn")
+
+[node name="Bottom" type="CollisionShape2D" parent="StaticBody2D" unique_id=1876726304]
+position = Vector2(600, 710)
+shape = SubResource("RectangleShape2D_blfmr")
+
+[node name="Left" type="CollisionShape2D" parent="StaticBody2D" unique_id=1368140317]
+position = Vector2(-10, 350)
+shape = SubResource("RectangleShape2D_bsfo4")
+
+[node name="Right" type="CollisionShape2D" parent="StaticBody2D" unique_id=1711056422]
+position = Vector2(1210, 350)
+shape = SubResource("RectangleShape2D_g78g6")
+
+[node name="Queen" type="Area2D" parent="." unique_id=138609579]
+position = Vector2(1000, 350)
+script = ExtResource("1_g78g6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Queen" unique_id=707386445]
+modulate = Color(0.41568628, 0.105882354, 0.6039216, 1)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_bsfo4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Queen" unique_id=1346166110]
+shape = SubResource("CircleShape2D_4dfgn")
+
+[node name="Player" parent="." unique_id=1377390093 instance=ExtResource("2_g78g6")]
+position = Vector2(120, 350)
+
+[node name="Camera2D" parent="Player" index="2" unique_id=2134449137]
+limit_right = 1200
+limit_bottom = 700
+
+[editable path="Player"]

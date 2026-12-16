@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bc7m5us4pivav"]
+
+[ext_resource type="Script" uid="uid://gyk23qsxhmv3" path="res://scripts/grain.gd" id="1_0shc1"]
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="2_46e2s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s5qrr"]
+radius = 6.0
+
+[node name="Grain" type="Area2D" unique_id=1939624146]
+script = ExtResource("1_0shc1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1429050385]
+modulate = Color(1, 0.972549, 0.88235295, 1)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_46e2s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=682614855]
+shape = SubResource("CircleShape2D_s5qrr")
