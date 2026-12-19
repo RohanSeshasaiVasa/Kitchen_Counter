@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c0bkvyyomtdpc"]
+
+[ext_resource type="Script" uid="uid://dslxq6mpnssk3" path="res://scripts/title.gd" id="1_4ignj"]
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="2_wosw1"]
+[ext_resource type="FontFile" uid="uid://dymlohjgx8edn" path="res://assets/PixelifySans-Regular.ttf" id="3_p6dhs"]
+
+[node name="Title" type="Control" unique_id=459325779]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ignj")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1817011682]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9098039, 0.8627451, 0.78431374, 1)
+
+[node name="Ant" type="TextureRect" parent="." unique_id=1737779087]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -12.0
+offset_right = 24.0
+offset_bottom = 12.0
+grow_vertical = 2
+texture = ExtResource("2_wosw1")
+expand_mode = 1
+
+[node name="Jar" type="TextureRect" parent="." unique_id=1819130468]
+modulate = Color(1, 0.8352941, 0.30980393, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -64.0
+offset_bottom = 64.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_wosw1")
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=33986979]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Name" type="Label" parent="Menu" unique_id=1683076285]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 64
+text = "KITCHEN COUNTER"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Menu" unique_id=683549752]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 24
+text = "Something sweet is FAR FAR AWAY !"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="Menu" unique_id=210521604]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="Menu" unique_id=671964977]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 28
+text = "Start"
+
+[node name="Quit" type="Button" parent="Menu" unique_id=367169068]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 28
+text = "Quit"

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cpyqrqpe0i6s4"]
+
+[ext_resource type="Script" uid="uid://mdgwm2xcmta3" path="res://scripts/win.gd" id="1_826fv"]
+[ext_resource type="FontFile" uid="uid://dymlohjgx8edn" path="res://assets/PixelifySans-Regular.ttf" id="2_iiocm"]
+
+[node name="Win" type="Control" unique_id=912194032]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_826fv")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1308687815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9098039, 0.8627451, 0.78431374, 1)
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=559979891]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Heading" type="Label" parent="Menu" unique_id=1286022608]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("2_iiocm")
+theme_override_font_sizes/font_size = 64
+text = "YOU WIN !"
+horizontal_alignment = 1
+
+[node name="Story" type="Label" parent="Menu" unique_id=998670640]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("2_iiocm")
+theme_override_font_sizes/font_size = 24
+text = "All the sugar is home ! The colony feasts tonight."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="Menu" unique_id=2023027024]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("2_iiocm")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lost" type="Label" parent="Menu" unique_id=1038706594]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("2_iiocm")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Best" type="Label" parent="Menu" unique_id=547184525]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("2_iiocm")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Again" type="Button" parent="Menu" unique_id=1362366207]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("2_iiocm")
+theme_override_font_sizes/font_size = 28
+text = "Play Again"
+
+[node name="Back" type="Button" parent="Menu" unique_id=1227331485]
+layout_mode = 2
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("2_iiocm")
+theme_override_font_sizes/font_size = 28
+text = "Title Screen"

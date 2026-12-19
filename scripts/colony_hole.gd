@@ -20,5 +20,7 @@ func _on_body_entered(body: Node2D) -> void:
 		var total := get_tree().get_nodes_in_group("ants").size()
 		Hud.say("%d / %d ants home with sugar" % [inside.size(), total])
 		if inside.size() == total:
+			Game.finish_run()
 			Hud.say("All the sugar is home ! The Queen is proud of you. YOU WIN !")
 			get_tree().paused = true
+			get_tree().create_timer(2.5).timeout.connect(Game.go_to.bind(Game.WIN))
