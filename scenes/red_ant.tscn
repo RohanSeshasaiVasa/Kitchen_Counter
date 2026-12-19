@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://heb3aj2d4wrp"]
+
+[ext_resource type="Script" uid="uid://ce82rr7cu2qlw" path="res://scripts/red_ant.gd" id="1_3r2y0"]
+[ext_resource type="Texture2D" uid="uid://cx4eve3n7k5ah" path="res://assets/icon.svg" id="2_o2o1p"]
+[ext_resource type="Script" uid="uid://dl6mspq7nny1d" path="res://scripts/hazard.gd" id="3_mg42j"]
+[ext_resource type="FontFile" uid="uid://dymlohjgx8edn" path="res://assets/PixelifySans-Regular.ttf" id="4_mg42j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ej1ha"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jugv8"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o2o1p"]
+radius = 120.0
+
+[node name="RedAnt" type="CharacterBody2D" unique_id=1776264470]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_3r2y0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1931219267]
+modulate = Color(0.827451, 0.18431373, 0.18431373, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_o2o1p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=384979886]
+shape = SubResource("CircleShape2D_ej1ha")
+
+[node name="Bite" type="Area2D" parent="." unique_id=656712990]
+collision_mask = 3
+script = ExtResource("3_mg42j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bite" unique_id=1366360304]
+shape = SubResource("CircleShape2D_jugv8")
+
+[node name="Eyes" type="Area2D" parent="." unique_id=793402792]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Eyes" unique_id=840850765]
+shape = SubResource("CircleShape2D_o2o1p")
+
+[node name="Alert" type="Label" parent="." unique_id=1628016801]
+modulate = Color(1, 0.09019608, 0.26666668, 1)
+top_level = true
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_mg42j")
+theme_override_font_sizes/font_size = 28
+text = "!"

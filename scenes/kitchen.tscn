@@ -12,7 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://cp2pyp6o6tb6m" path="res://scenes/finger.tscn" id="5_mwmjw"]
 [ext_resource type="PackedScene" uid="uid://bn1ocgdusdga3" path="res://scenes/sponge.tscn" id="8_umms5"]
 [ext_resource type="PackedScene" uid="uid://b5anr7o3i0n24" path="res://scenes/follower.tscn" id="9_cwf2y"]
+[ext_resource type="PackedScene" uid="uid://5gty7rn0anx1" path="res://scenes/fast_finger.tscn" id="9_ktc20"]
 [ext_resource type="Script" uid="uid://phimcrucvcbo" path="res://scripts/scent_trail.gd" id="11_vpxcu"]
+[ext_resource type="Script" uid="uid://caggdc8rdhepw" path="res://scripts/tip_zone.gd" id="14_bs8bs"]
+[ext_resource type="PackedScene" uid="uid://heb3aj2d4wrp" path="res://scenes/red_ant.tscn" id="16_88wuv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ilqw"]
 size = Vector2(3200, 20)
@@ -31,6 +34,12 @@ radius = 100.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g3o0j"]
 radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bs8bs"]
+size = Vector2(100, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mg42j"]
+size = Vector2(60, 388)
 
 [node name="Kitchen" type="Node2D" unique_id=143094898]
 script = ExtResource("1_2b6py")
@@ -168,6 +177,12 @@ position = Vector2(1800, 320)
 [node name="Cup4" parent="Obstacles" unique_id=1455505613 instance=ExtResource("1_mrp8g")]
 position = Vector2(1800, 448)
 
+[node name="Cup5" parent="Obstacles" unique_id=857892941 instance=ExtResource("1_mrp8g")]
+position = Vector2(1800, 716)
+
+[node name="Cup6" parent="Obstacles" unique_id=1864521294 instance=ExtResource("1_mrp8g")]
+position = Vector2(1800, 844)
+
 [node name="Bowl1" parent="Obstacles" unique_id=610267731 instance=ExtResource("1_mrp8g")]
 modulate = Color(1, 0.3882353, 0.2784314, 1)
 position = Vector2(2400, 452)
@@ -209,6 +224,9 @@ position = Vector2(2400, 316)
 
 [node name="Sponge1" parent="Hurdles" unique_id=2138814752 instance=ExtResource("8_umms5")]
 position = Vector2(900, 0)
+
+[node name="FastFinger" parent="Hurdles" unique_id=861556155 instance=ExtResource("9_ktc20")]
+position = Vector2(1800, 582)
 
 [node name="SugarJar" type="Area2D" parent="." unique_id=532256151]
 position = Vector2(3050, 450)
@@ -262,5 +280,52 @@ position = Vector2(120, 600)
 leader = NodePath("../../Player")
 place_in_line = 5
 
+[node name="TipZone" type="Area2D" parent="." unique_id=592845588]
+position = Vector2(1650, 660)
+script = ExtResource("14_bs8bs")
+id = "hurry"
+heading = "HURRY THROUGH !"
+text = "This finger taps too fast for the whole line. Press SPACE right after a tap: hurrying workers run through in time !"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TipZone" unique_id=741779840]
+shape = SubResource("RectangleShape2D_bs8bs")
+
+[node name="TipZone2" type="Area2D" parent="." unique_id=1371863500]
+position = Vector2(1270, 194)
+script = ExtResource("14_bs8bs")
+id = "red_ant"
+heading = "RED SOLDIER ANT !"
+text = "It patrols around the puddle. If it SEES you, it chases you ! You are a little faster, so keep moving. And never park your workers on its path."
+only_with_workers = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TipZone2" unique_id=398834384]
+shape = SubResource("RectangleShape2D_mg42j")
+
 [node name="Player" parent="." unique_id=1377390093 instance=ExtResource("1_7ilqw")]
 position = Vector2(120, 450)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=2127675688]
+
+[node name="RedNest" type="Sprite2D" parent="Enemies" unique_id=559566478]
+modulate = Color(0.30588236, 0, 0, 1)
+position = Vector2(1500, 60)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_bems3")
+
+[node name="Route1" type="Node2D" parent="Enemies" unique_id=767318064]
+
+[node name="Marker2D" type="Marker2D" parent="Enemies/Route1" unique_id=2003250755]
+position = Vector2(1340, 250)
+
+[node name="Marker2D2" type="Marker2D" parent="Enemies/Route1" unique_id=1727125382]
+position = Vector2(1660, 250)
+
+[node name="Marker2D3" type="Marker2D" parent="Enemies/Route1" unique_id=542042872]
+position = Vector2(1660, 650)
+
+[node name="Marker2D4" type="Marker2D" parent="Enemies/Route1" unique_id=16012641]
+position = Vector2(1340, 650)
+
+[node name="RedAnt1" parent="Enemies" unique_id=1776264470 node_paths=PackedStringArray("route") instance=ExtResource("16_88wuv")]
+position = Vector2(1340, 250)
+route = NodePath("../Route1")
